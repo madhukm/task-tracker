@@ -36,6 +36,10 @@ def add_task():
 
     if not name:
         return jsonify({"error": "Task name cannot be empty."}), 400
+    if len(name) < 2 or len(name) > 15:
+        return jsonify({"error": "Task name must be between 2 and 15 characters."}), 400
+    if name.isdigit():
+        return jsonify({"error": "Task name must not contain only digits."}), 400
     if not isinstance(priority, int) or not (1 <= priority <= 5):
         return jsonify({"error": "Priority must be an integer between 1 and 5."}), 400
 

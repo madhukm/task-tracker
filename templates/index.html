@@ -31,8 +31,8 @@
     <h1>Task Tracker</h1>
 
     <div class="form-group">
-      <label for="taskName">Task Name</label>
-      <input type="text" id="taskName" placeholder="Enter task name" />
+      <label for="taskName">Task Name (2–15 chars, not digits only)</label>
+      <input type="text" id="taskName" placeholder="Enter task name" minlength="2" maxlength="15" />
     </div>
     <div class="form-group">
       <label for="taskPriority">Priority (1 = Highest, 5 = Lowest)</label>
@@ -79,6 +79,10 @@
       const priority = parseInt(document.getElementById("taskPriority").value);
       const errorMsg = document.getElementById("errorMsg");
       errorMsg.textContent = "";
+
+      if (!name) { errorMsg.textContent = "Task name cannot be empty."; return; }
+      if (name.length < 2 || name.length > 15) { errorMsg.textContent = "Task name must be between 2 and 15 characters."; return; }
+      if (/^\d+$/.test(name)) { errorMsg.textContent = "Task name must not contain only digits."; return; }
 
       const res = await fetch("/tasks", {
         method: "POST",
